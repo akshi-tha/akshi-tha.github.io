@@ -6,9 +6,18 @@
   <title>Akshitha Velayudhan — Python Developer | Full Stack Developer</title>
   <meta name="description" content="Personal developer portfolio of Akshitha Velayudhan — Python Developer and Full Stack Developer building practical, responsive, and user-friendly web applications." />
   <meta name="author" content="Akshitha Velayudhan" />
+<meta property="og:type" content="website" />
+  <meta property="og:url" content="https://akshi-tha.github.io/" />
   <meta property="og:title" content="Akshitha Velayudhan — Python Developer | Full Stack Developer" />
-  <meta property="og:description" content="Explore projects, technical skills, and resume of Akshitha Velayudhan, Python & Full Stack Developer." />
-  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Explore projects, technical skills, and resume of Akshitha Velayudhan, Python &amp; Full Stack Developer." />
+  <meta property="og:image" content="https://akshi-tha.github.io/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Akshitha Velayudhan — Python Developer | Full Stack Developer" />
+  <meta name="twitter:description" content="Explore projects, technical skills, and resume of Akshitha Velayudhan, Python &amp; Full Stack Developer." />
+  <meta name="twitter:image" content="https://akshi-tha.github.io/og-preview.png" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23DC2626'/><stop offset='100%25' stop-color='%237F1D1D'/></linearGradient></defs><rect width='64' height='64' rx='14' fill='url(%23g)'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700' font-size='28'>AV</text></svg>" />
 
   <!-- Google Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono, Caveat -->
@@ -86,9 +95,8 @@
 /* =========================================================================
    BASE STYLES & ARCHITECTURAL GRID BACKDROP
    ========================================================================= */
-* {
-  box-sizing: border-box;
-}
+   
+* { box-sizing: border-box; }
 
 html {
   scroll-behavior: smooth;
@@ -294,6 +302,24 @@ body {
   transform: translateY(0);
 }
 
+.scroll-progress-bar {
+  background: linear-gradient(90deg, var(--accent-deep), var(--accent), var(--accent-bright));
+  box-shadow: 0 0 10px var(--accent-glow);
+  will-change: transform;
+}
+
+.live-badge {
+  color: #34D399;
+  background-color: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+[data-theme="light"] .live-badge {
+  color: #047857;
+  background-color: rgba(16, 185, 129, 0.12);
+  border-color: rgba(4, 120, 87, 0.28);
+}
+
 /* Accessible Focus Outline */
 :focus-visible {
   outline: 2px solid var(--accent-bright);
@@ -311,7 +337,10 @@ body {
 </head>
 
 <body class="antialiased selection:bg-red-600/30 selection:text-white">
-
+<!-- Top Crimson Scroll-Progress Bar -->
+  <div class="fixed top-0 inset-x-0 z-[60] h-[2px] pointer-events-none" aria-hidden="true">
+    <div id="scrollProgressBar" class="scroll-progress-bar h-full w-full origin-left scale-x-0"></div>
+  </div>
   <!-- =========================================================================
        1. STICKY FLOATING NAVIGATION BAR
        ========================================================================= -->
@@ -328,7 +357,7 @@ body {
       </a>
 
       <!-- Desktop Navigation Links -->
-      <ul class="hidden lg:flex items-center gap-1 text-sm font-medium" role="menubar">
+      <ul class="hidden lg:flex items-center gap-1 text-sm font-medium">
         <li><a href="#home" class="nav-link active px-3.5 py-2 rounded-xl" data-section="home">Home</a></li>
         <li><a href="#about" class="nav-link px-3.5 py-2 rounded-xl" data-section="about">About</a></li>
         <li><a href="#skills" class="nav-link px-3.5 py-2 rounded-xl" data-section="skills">Skills</a></li>
@@ -428,24 +457,35 @@ body {
               I design and build practical, responsive full-stack web applications with <strong class="text-primary font-semibold">Python</strong>, <strong class="text-primary font-semibold">Flask</strong>, and modern frontend technologies—turning ideas into clean, reliable software that people enjoy using.
             </p>
 
-            <!-- Primary & Secondary CTA Buttons -->
-            <div class="reveal flex flex-wrap items-center gap-3.5 pt-2" style="transition-delay: 220ms;">
-              <a href="#projects" class="btn-primary-pill px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2">
-                <span>Explore My Work</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
-              </a>
+           <!-- Primary & Secondary CTA Buttons -->
+<div class="reveal flex flex-wrap items-center gap-3.5 pt-2" style="transition-delay: 220ms;">
+  <a href="#projects" class="btn-primary-pill px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2">
+    <span>Explore My Work</span>
+    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </svg>
+  </a>
 
-              <button type="button" data-action="download-resume" class="btn-glass-pill px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2">
-                <svg class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                  <polyline points="7 10 12 15 17 10"/>
-                  <line x1="12" y1="15" x2="12" y2="3"/>
-                </svg>
-                <span>Download Resume</span>
-              </button>
-            </div>
+  <div class="inline-flex items-center gap-2">
+    <button type="button" data-action="download-resume" class="btn-glass-pill px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center gap-2">
+      <svg class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      <span>Download Resume</span>
+    </button>
+
+    <button type="button" data-action="view-resume" aria-label="Preview Resume" title="Preview Resume" class="btn-glass-pill w-12 h-12 rounded-full inline-flex items-center justify-center text-secondary hover:text-primary">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/>
+        <circle cx="12" cy="12" r="3"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+
 
             <!-- Social Icon Links -->
             <div class="reveal flex items-center gap-3 pt-2" style="transition-delay: 280ms;">
@@ -466,6 +506,7 @@ body {
 
           <!-- Right Editorial Column: Crimson-Illuminated Architecture Card -->
           <div class="lg:col-span-5 reveal" style="transition-delay: 200ms;">
+          
             <div class="crimson-frame rounded-3xl p-5 sm:p-6 border border-red-500/25 shadow-2xl">
               <div class="relative z-10 rounded-2xl bg-[#0B0B0F]/90 border border-white/10 overflow-hidden backdrop-blur-md">
                 <!-- Window Header -->
@@ -505,27 +546,55 @@ body {
           </div>
         </div>
 
-        <!-- Minimalist Tech Stack Strip -->
-        <div class="reveal mt-16 pt-8 border-t border-hairline" style="transition-delay: 300ms;">
-          <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-muted mb-5 text-center sm:text-left">Core Technologies &amp; Tools</p>
-          <div class="flex flex-wrap items-center justify-center sm:justify-between gap-x-6 gap-y-3 text-sm font-mono text-secondary">
-            <span class="hover:text-primary transition-colors">Python</span>
-            <span class="hover:text-primary transition-colors">Flask</span>
-            <span class="hover:text-primary transition-colors">JavaScript</span>
-            <span class="hover:text-primary transition-colors">HTML5</span>
-            <span class="hover:text-primary transition-colors">CSS3</span>
-            <span class="hover:text-primary transition-colors">SQLite</span>
-            <span class="hover:text-primary transition-colors">SQL</span>
-            <span class="hover:text-primary transition-colors">VS Code</span>
-          </div>
-        </div>
+        
+        <!-- Clickable Tech Stack Boxes -->
+<div class="reveal mt-16 pt-8 border-t border-hairline" style="transition-delay: 300ms;">
+  <p class="text-[11px] font-mono uppercase tracking-[0.2em] text-muted mb-5 text-center sm:text-left">Core Technologies &amp; Tools</p>
+  <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5 text-sm font-mono">
+    <a href="#skills" data-skill-target="Python" class="surface-elevated px-3.5 py-2.5 rounded-xl text-secondary hover:text-primary hover:border-red-500/50 hover:bg-red-500/10 hover:-translate-y-0.5 active:scale-95 transition-all motion-reduce:transition-none motion-reduce:hover:translate-y-0 flex items-center justify-center gap-2 whitespace-nowrap">
+      <span class="w-1.5 h-1.5 rounded-full bg-red-500/70 shrink-0" aria-hidden="true"></span>
+      <span>Python</span>
+    </a>
+    <a href="#skills" data-skill-target="Flask" class="surface-elevated px-3.5 py-2.5 rounded-xl text-secondary hover:text-primary hover:border-red-500/50 hover:bg-red-500/10 hover:-translate-y-0.5 active:scale-95 transition-all motion-reduce:transition-none motion-reduce:hover:translate-y-0 flex items-center justify-center gap-2 whitespace-nowrap">
+      <span class="w-1.5 h-1.5 rounded-full bg-red-500/70 shrink-0" aria-hidden="true"></span>
+      <span>Flask</span>
+    </a>
+    <a href="#skills" data-skill-target="JavaScript" class="surface-elevated px-3.5 py-2.5 rounded-xl text-secondary hover:text-primary hover:border-red-500/50 hover:bg-red-500/10 hover:-translate-y-0.5 active:scale-95 transition-all motion-reduce:transition-none motion-reduce:hover:translate-y-0 flex items-center justify-center gap-2 whitespace-nowrap">
+      <span class="w-1.5 h-1.5 rounded-full bg-red-500/70 shrink-0" aria-hidden="true"></span>
+      <span>JavaScript</span>
+    </a>
+    <a href="#skills" data-skill-target="HTML" class="surface-elevated px-3.5 py-2.5 rounded-xl text-secondary hover:text-primary hover:border-red-500/50 hover:bg-red-500/10 hover:-translate-y-0.5 active:scale-95 transition-all motion-reduce:transition-none motion-reduce:hover:translate-y-0 flex items-center justify-center gap-2 whitespace-nowrap">
+      <span class="w-1.5 h-1.5 rounded-full bg-red-500/70 shrink-0" aria-hidden="true"></span>
+      <span>HTML5</span>
+    </a>
+    <a href="#skills" data-skill-target="CSS" class="surface-elevated px-3.5 py-2.5 rounded-xl text-secondary hover:text-primary hover:border-red-500/50 hover:bg-red-500/10 hover:-translate-y-0.5 active:scale-95 transition-all motion-reduce:transition-none motion-reduce:hover:translate-y-0 flex items-center justify-center gap-2 whitespace-nowrap">
+      <span class="w-1.5 h-1.5 rounded-full bg-red-500/70 shrink-0" aria-hidden="true"></span>
+      <span>CSS3</span>
+    </a>
+    <a href="#skills" data-skill-target="SQLite" class="surface-elevated px-3.5 py-2.5 rounded-xl text-secondary hover:text-primary hover:border-red-500/50 hover:bg-red-500/10 hover:-translate-y-0.5 active:scale-95 transition-all motion-reduce:transition-none motion-reduce:hover:translate-y-0 flex items-center justify-center gap-2 whitespace-nowrap">
+      <span class="w-1.5 h-1.5 rounded-full bg-red-500/70 shrink-0" aria-hidden="true"></span>
+      <span>SQLite</span>
+    </a>
+    <a href="#skills" data-skill-target="SQL" class="surface-elevated px-3.5 py-2.5 rounded-xl text-secondary hover:text-primary hover:border-red-500/50 hover:bg-red-500/10 hover:-translate-y-0.5 active:scale-95 transition-all motion-reduce:transition-none motion-reduce:hover:translate-y-0 flex items-center justify-center gap-2 whitespace-nowrap">
+      <span class="w-1.5 h-1.5 rounded-full bg-red-500/70 shrink-0" aria-hidden="true"></span>
+      <span>SQL</span>
+    </a>
+    <a href="#skills" data-skill-target="VS Code" class="surface-elevated px-3.5 py-2.5 rounded-xl text-secondary hover:text-primary hover:border-red-500/50 hover:bg-red-500/10 hover:-translate-y-0.5 active:scale-95 transition-all motion-reduce:transition-none motion-reduce:hover:translate-y-0 flex items-center justify-center gap-2 whitespace-nowrap">
+      <span class="w-1.5 h-1.5 rounded-full bg-red-500/70 shrink-0" aria-hidden="true"></span>
+      <span>VS Code</span>
+    </a>
+  </div>
+</div>
+
+
+
       </div>
     </section>
 
     <!-- =========================================================================
          3. ABOUT ME SECTION (#about)
          ========================================================================= -->
-    <section id="about" class="py-20 sm:py-28">
+    <section id="about" class="py-20 sm:py-28 scroll-mt-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <!-- Editorial Narrative -->
@@ -537,9 +606,22 @@ body {
             <p class="text-secondary leading-relaxed">
               I'm <strong class="text-primary font-semibold">Akshitha Velayudhan</strong>, a Python Developer and Full Stack Developer focused on creating practical, reliable, and user-friendly web applications. I enjoy working across the full stack; designing clean, responsive interfaces on the frontend and structuring clear, maintainable backend workflows with Python, Flask, and SQLite.
             </p>
+           
             <p class="text-secondary leading-relaxed">
               My approach to engineering is rooted in curiosity and structured problem solving. Whether I'm building an interactive browser experience or organizing database-backed application logic, I prioritize readability, usability, and continuous learning with every project I ship.
             </p>
+
+            <!-- Handwritten Sign-Off -->
+            <div class="pt-3 flex items-center gap-3">
+              <div class="inline-block -rotate-2 origin-left">
+                <p class="font-signature text-3xl sm:text-4xl text-primary leading-none tracking-wide">
+                  — Akshitha
+                </p>
+                <svg class="w-28 h-3 text-accent/80 -mt-0.5 ml-3" viewBox="0 0 120 14" fill="none" aria-hidden="true">
+                  <path d="M2 10.5C32 4.5 76 2.5 118 7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+            </div>
           </div>
 
           <!-- 4 Sleek Bento Cards with Crimson Accents -->
@@ -607,7 +689,7 @@ body {
     <!-- =========================================================================
          4. TECHNICAL SKILLS SECTION (#skills)
          ========================================================================= -->
-    <section id="skills" class="py-20 sm:py-28">
+    <section id="skills" class="py-20 sm:py-28 scroll-mt-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="max-w-2xl mb-12 reveal">
           <span class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-accent mb-3">Technical Skills</span>
@@ -711,7 +793,7 @@ body {
     <!-- =========================================================================
          5. PROJECTS – INTERACTIVE PROJECT SHOWCASE (#projects)
          ========================================================================= -->
-    <section id="projects" class="py-20 sm:py-28">
+    <section id="projects" class="py-20 sm:py-28 scroll-mt-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
           <div class="max-w-2xl">
@@ -720,6 +802,9 @@ body {
               Featured Applications &amp; Projects
             </h2>
           </div>
+
+          <!-- Technology Filter Pills (Populated by JS) -->
+          <div id="projectFilters" class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter projects by technology"></div>
         </div>
 
         <!-- Staggered Editorial 2-Column Project Grid (Rendered from PORTFOLIO_CONFIG) -->
@@ -730,7 +815,7 @@ body {
     <!-- =========================================================================
          6. CONTACT SECTION (#contact) — Direct Contact Cards Only
          ========================================================================= -->
-    <section id="contact" class="py-20 sm:py-28">
+    <section id="contact" class="py-20 sm:py-28 scroll-mt-20">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="max-w-2xl mb-12 reveal">
           <span class="inline-block font-mono text-xs uppercase tracking-[0.2em] text-accent mb-3">Get In Touch</span>
@@ -744,28 +829,48 @@ body {
 
         <!-- Clean 3-Column Direct Contact Grid -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5 reveal">
-          <!-- Email Card with Copy Button -->
-          <div class="spotlight-card surface-card rounded-2xl p-6 flex flex-col justify-between gap-5">
-            <div class="flex items-start justify-between gap-3">
-              <div class="w-11 h-11 rounded-xl surface-elevated flex items-center justify-center text-accent shrink-0">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="2" y="4" width="20" height="16" rx="2"/>
-                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                </svg>
-              </div>
-              <button
-                id="copyEmailBtn"
-                type="button"
-                class="px-3.5 py-2 rounded-xl surface-elevated text-xs font-mono text-primary hover:border-red-500/50 transition-colors shrink-0"
-              >
-                Copy
-              </button>
-            </div>
-            <div class="min-w-0">
-              <p class="text-xs font-mono text-muted">Email</p>
-              <a data-config-mailto="email" href="mailto:akshithav1512@gmail.com" class="text-sm sm:text-base font-medium text-primary hover:text-accent transition-colors truncate block mt-1" data-config="email">akshithav1512@gmail.com</a>
-            </div>
-          </div>
+          <!-- Email Card (Opens Mail App + Quick Copy Button) -->
+<div class="spotlight-card surface-card rounded-2xl p-6 flex flex-col justify-between gap-5 group">
+  <div class="flex items-start justify-between gap-3">
+    <div class="w-11 h-11 rounded-xl surface-elevated flex items-center justify-center text-accent shrink-0">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+      </svg>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="copyEmailBtn"
+        type="button"
+        aria-label="Copy email address"
+        title="Copy email"
+        class="relative z-10 w-8 h-8 rounded-lg surface-elevated flex items-center justify-center text-muted hover:text-primary hover:border-red-500/50 active:scale-95 transition-all"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+      </button>
+
+      <svg class="w-4 h-4 text-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 17 17 7M7 7h10v10"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="min-w-0">
+    <p class="text-xs font-mono text-muted">Email</p>
+    <a
+      data-config-mailto="email"
+      data-config="email"
+      href="mailto:akshithav1512@gmail.com"
+      class="block text-sm sm:text-base font-medium text-primary truncate mt-1 after:absolute after:inset-0 after:content-['']"
+    >
+      akshithav1512@gmail.com
+    </a>
+  </div>
+</div>
 
           <!-- LinkedIn Card -->
           <a data-config-href="linkedinUrl" href="https://www.linkedin.com/in/akshitha-v-0a3508220" target="_blank" rel="noopener noreferrer" class="spotlight-card surface-card rounded-2xl p-6 flex flex-col justify-between gap-5 group block">
@@ -807,29 +912,42 @@ body {
     </section>
   </main>
 
-  <!-- =========================================================================
-       7. FOOTER
-       ========================================================================= -->
+
   <footer class="border-t border-hairline py-10 mt-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div class="text-center md:text-left">
-        <p class="font-display font-semibold text-base text-primary" data-config="name">Akshitha Velayudhan</p>
-        <p class="text-xs font-mono text-secondary mt-0.5" data-config="title">Python Developer | Full Stack Developer</p>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <!-- Top Row: Identity & Controls -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-left">
+          <p class="font-display font-semibold text-base text-primary" data-config="name">Akshitha Velayudhan</p>
+          <p class="text-xs font-mono text-secondary mt-0.5" data-config="title">Python Developer | Full Stack Developer</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a data-config-href="githubUrl" href="https://github.com/akshi-tha" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-xl surface-elevated flex items-center justify-center text-secondary hover:text-primary hover:border-red-500/50 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+          </a>
+          <a data-config-href="linkedinUrl" href="https://www.linkedin.com/in/akshitha-v-0a3508220" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl surface-elevated flex items-center justify-center text-secondary hover:text-primary hover:border-red-500/50 transition-colors">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          </a>
+          <button id="backToTopBtn" type="button" aria-label="Back to top" class="btn-glass-pill px-4 py-2.5 rounded-xl text-xs font-mono inline-flex items-center gap-1.5">
+            <span>Top</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m18 15-6-6-6 6"/>
+            </svg>
+          </button>
+        </div>
       </div>
 
-      <div class="flex items-center gap-3">
-        <a data-config-href="githubUrl" href="https://github.com/akshi-tha" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="w-10 h-10 rounded-xl surface-elevated flex items-center justify-center text-secondary hover:text-primary hover:border-red-500/50 transition-colors">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-        </a>
-        <a data-config-href="linkedinUrl" href="https://www.linkedin.com/in/akshitha-v-0a3508220" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="w-10 h-10 rounded-xl surface-elevated flex items-center justify-center text-secondary hover:text-primary hover:border-red-500/50 transition-colors">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-        </a>
-        <button id="backToTopBtn" type="button" aria-label="Back to top" class="btn-glass-pill px-4 py-2.5 rounded-xl text-xs font-mono inline-flex items-center gap-1.5">
-          <span>Top</span>
-          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="m18 15-6-6-6 6"/>
-          </svg>
-        </button>
+      <!-- Bottom Row: Dynamic Year & Build Metadata -->
+      <div class="mt-8 pt-6 border-t border-hairline flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-muted text-center sm:text-left">
+        <p>
+          &copy; <span id="footerYear">2026</span> <span data-config="name">Akshitha Velayudhan</span>. All rights reserved.
+        </p>
+        <p class="flex items-center gap-2">
+          <span>Built with HTML, Tailwind CSS &amp; Vanilla JS</span>
+          <span class="text-accent" aria-hidden="true">&bull;</span>
+          <span>Deployed on GitHub Pages</span>
+        </p>
       </div>
     </div>
   </footer>
@@ -850,6 +968,19 @@ body {
     </div>
   </div>
 
+<!-- Full-Screen Screenshot Lightbox -->
+  <div id="imageLightbox" class="fixed inset-0 z-[75] hidden items-center justify-center p-4 sm:p-8 bg-black/90 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Expanded project screenshot">
+    <button id="lightboxCloseBtn" type="button" aria-label="Close expanded screenshot" class="absolute top-5 right-5 w-10 h-10 rounded-xl bg-zinc-900/90 border border-white/15 flex items-center justify-center text-zinc-300 hover:text-white hover:border-red-500/60 transition-colors">
+      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+    <figure class="max-w-6xl w-full flex flex-col items-center gap-3">
+      <img id="lightboxImg" src="" alt="" class="max-h-[82vh] max-w-full w-auto object-contain rounded-2xl border border-white/15 shadow-2xl bg-[#0B0B0F]" />
+      <figcaption id="lightboxCaption" class="font-mono text-xs text-zinc-400 text-center"></figcaption>
+    </figure>
+  </div>
+
   <!-- Toast Notification Container -->
   <div id="toast" class="fixed bottom-6 right-6 z-[80] hidden items-center gap-2.5 px-4 py-3 rounded-xl surface-card border border-red-500/40 text-sm text-primary shadow-2xl" role="status" aria-live="polite">
     <span class="w-2 h-2 rounded-full bg-red-500"></span>
@@ -864,6 +995,67 @@ body {
    CENTRALIZED PORTFOLIO CONFIGURATION
    Update your details, image paths, links, and resume path here.
    ========================================================================= */
+
+   /* =========================================================================
+   TOP SCROLL-PROGRESS BAR
+   ========================================================================= */
+function initScrollProgress() {
+  const bar = document.getElementById("scrollProgressBar");
+  if (!bar) return;
+
+  let ticking = false;
+
+  function updateBar() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(Math.max(scrollTop / maxScroll, 0), 1) : 0;
+    bar.style.transform = `scaleX(${progress})`;
+    ticking = false;
+  }
+
+  function onScrollOrResize() {
+    if (!ticking) {
+      window.requestAnimationFrame(updateBar);
+      ticking = true;
+    }
+  }
+
+  window.addEventListener("scroll", onScrollOrResize, { passive: true });
+  window.addEventListener("resize", onScrollOrResize, { passive: true });
+  updateBar();
+}
+
+
+async function copyTextToClipboard(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast("Email copied to clipboard");
+      return;
+    } catch (err) {}
+  }
+
+  const tempInput = document.createElement("textarea");
+  tempInput.value = text;
+  tempInput.style.position = "fixed";
+  tempInput.style.opacity = "0";
+  document.body.appendChild(tempInput);
+  tempInput.select();
+  try {
+    document.execCommand("copy");
+    showToast("Email copied to clipboard");
+  } catch (err) {
+    showToast("Unable to copy automatically. Email: " + text);
+  } finally {
+    document.body.removeChild(tempInput);
+  }
+}
+
+
+
+
+
+
 const PORTFOLIO_CONFIG = {
   name: "Akshitha Velayudhan",
   title: "Python Developer | Full Stack Developer",
@@ -878,13 +1070,19 @@ const PORTFOLIO_CONFIG = {
     "Web Application Developer",
     "Problem Solver"
   ],
-  projects: [
+  
+projects: [
     {
       id: "speed-type",
       name: "Speed Type",
       category: "Interactive Web App",
       description: "A modern typing speed test website that helps users measure typing speed and accuracy through interactive typing exercises.",
       technologies: ["HTML", "CSS", "JavaScript"],
+      caseStudy: {
+        problem: "Most browser typing tests feel static and lack immediate audio-visual feedback when a user makes keystroke errors.",
+        architecture: "Maps each passage into character-indexed DOM spans in vanilla JavaScript, recalculating live WPM and accuracy on every keydown while synthesizing low-latency error and keystroke cues.",
+        outcome: "Zero-dependency static app deployed on GitHub Pages with instant session resets and multi-paragraph practice."
+      },
       features: [
         "Real-time typing feedback with character-level highlighting",
         "Live Words Per Minute (WPM) calculation",
@@ -902,16 +1100,21 @@ const PORTFOLIO_CONFIG = {
       name: "FundFlow — Expense Tracker",
       category: "Full Stack Python App",
       description: "A personal expense management application built to help users manage and monitor their income and expenses.",
-      technologies: ["Python", "Flask", "HTML", "CSS", "JavaScript"],
+      technologies: ["Python", "Flask", "HTML", "CSS", "JavaScript", "SQLite"],
+      caseStudy: {
+        problem: "Tracking daily income and spending in plain spreadsheets makes it hard to spot category trends or maintain an accurate balance.",
+        architecture: "Flask routes handle full CRUD transactions against a SQLite database, running SQL aggregation queries to group entries by category and compute live balance summaries.",
+        outcome: "Clean local-first personal finance tool with persistent transaction history and quick category breakdowns."
+      },
       features: [
         "Expense tracking with clear categorization",
         "Income management and balance overview",
         "Persistent transaction records stored in SQLite",
         "Clean expense summaries for personal budgeting"
       ],
-      githubUrl: "https://github.com/akshi-tha/Fundflow", // 
+      githubUrl: "https://github.com/akshi-tha/Fundflow",
       liveDemoUrl: "",
-      screenshotUrl: "fundflow.png", 
+      screenshotUrl: "fundflow.png",
       previewType: "fundflow"
     },
     {
@@ -919,7 +1122,12 @@ const PORTFOLIO_CONFIG = {
       name: "AutoPlanify",
       category: "Full Stack Web App",
       description: "An automated college timetable generator web application that simplifies academic scheduling by turning class details, subject requirements, and teacher availability into conflict-free timetables.",
-      technologies: ["Python", "Flask", "HTML", "CSS", "JavaScript"],
+      technologies: ["Python", "Flask", "HTML", "CSS", "JavaScript", "SQLite"],
+      caseStudy: {
+        problem: "Manually coordinating college timetables across departments leads to double-booked teachers, overlapping slots, and missed weekly subject quotas.",
+        architecture: "Role-based Flask backend (Admin, HOD, Teacher) backed by SQLite stores classes, subject session counts, and faculty availability, validating slot constraints during generation to eliminate clashes.",
+        outcome: "Replaces hours of manual spreadsheet scheduling with repeatable, conflict-aware academic timetables."
+      },
       features: [
         "Role-based access supporting Admins, Heads of Department, and Teachers with dedicated permissions",
         "Management of class details, including class names, sections, and available time slots",
@@ -928,11 +1136,12 @@ const PORTFOLIO_CONFIG = {
         "Automated timetable generation designed to minimize scheduling conflicts and optimize resource usage"
       ],
       githubUrl: "https://github.com/akshi-tha/automatic-timetable-generator",
-      liveDemoUrl: "https://fundflow.pythonanywhere.com/#", 
-      screenshotUrl: "autoplanify.png", 
+      liveDemoUrl: "https://fundflow.pythonanywhere.com/#",
+      screenshotUrl: "autoplanify.png",
       previewType: "autoplanify"
     }
   ]
+  
 };
 
 /* =========================================================================
@@ -955,42 +1164,101 @@ function showToast(message) {
   }, 3200);
 }
 
+
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
+
+let lastModalTrigger = null;
+let lastLightboxTrigger = null;
+
+function getFocusableElements(container) {
+  return Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter(el => {
+    return !el.closest(".hidden") && el.offsetParent !== null;
+  });
+}
+
+function trapFocusInContainer(e, container) {
+  const focusable = getFocusableElements(container);
+  if (!focusable.length) return;
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+
+  if (e.shiftKey) {
+    if (document.activeElement === first || !container.contains(document.activeElement)) {
+      e.preventDefault();
+      last.focus();
+    }
+  } else {
+    if (document.activeElement === last || !container.contains(document.activeElement)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+}
+
 function openModal(htmlContent) {
   const backdrop = document.getElementById("modalBackdrop");
   const body = document.getElementById("modalBody");
   if (!backdrop || !body) return;
+
+  if (backdrop.classList.contains("hidden")) {
+    lastModalTrigger = document.activeElement;
+  }
+
   body.innerHTML = htmlContent;
   backdrop.classList.remove("hidden");
   backdrop.classList.add("flex");
   document.body.style.overflow = "hidden";
-  const closeBtn = document.getElementById("modalCloseBtn");
-  if (closeBtn) closeBtn.focus();
+  document.getElementById("modalCloseBtn")?.focus();
 }
 
 function closeModal() {
   const backdrop = document.getElementById("modalBackdrop");
-  if (!backdrop) return;
+  if (!backdrop || backdrop.classList.contains("hidden")) return;
+
   backdrop.classList.add("hidden");
   backdrop.classList.remove("flex");
   document.body.style.overflow = "";
+
+  if (lastModalTrigger && lastModalTrigger.isConnected) {
+    lastModalTrigger.focus();
+  }
+  lastModalTrigger = null;
 }
 
-function copyTextToClipboard(text) {
-  const tempInput = document.createElement("textarea");
-  tempInput.value = text;
-  tempInput.style.position = "fixed";
-  tempInput.style.opacity = "0";
-  document.body.appendChild(tempInput);
-  tempInput.select();
-  try {
-    document.execCommand("copy");
-    showToast("Email copied to clipboard");
-  } catch (err) {
-    showToast("Unable to copy automatically. Email: " + text);
-  } finally {
-    document.body.removeChild(tempInput);
-  }
+function openLightbox(src, alt) {
+  const lightbox = document.getElementById("imageLightbox");
+  const img = document.getElementById("lightboxImg");
+  const caption = document.getElementById("lightboxCaption");
+  if (!lightbox || !img || !caption) return;
+
+  lastLightboxTrigger = document.activeElement;
+  img.src = src;
+  img.alt = alt || "Project screenshot";
+  caption.textContent = alt || "";
+  lightbox.classList.remove("hidden");
+  lightbox.classList.add("flex");
+  document.body.style.overflow = "hidden";
+  document.getElementById("lightboxCloseBtn")?.focus();
 }
+
+function closeLightbox() {
+  const lightbox = document.getElementById("imageLightbox");
+  if (!lightbox || lightbox.classList.contains("hidden")) return;
+
+  lightbox.classList.add("hidden");
+  lightbox.classList.remove("flex");
+  const modalStillOpen = !document.getElementById("modalBackdrop")?.classList.contains("hidden");
+  if (!modalStillOpen) document.body.style.overflow = "";
+
+  if (lastLightboxTrigger && lastLightboxTrigger.isConnected) {
+    lastLightboxTrigger.focus();
+  }
+  lastLightboxTrigger = null;
+}
+
+
 
 /* =========================================================================
    APPLY CENTRALIZED CONFIG TO DOM
@@ -1002,6 +1270,8 @@ function hydrateConfig() {
   document.querySelectorAll("[data-config-mailto='email']").forEach(el => el.setAttribute("href", "mailto:" + PORTFOLIO_CONFIG.email));
   document.querySelectorAll("[data-config-href='githubUrl']").forEach(el => el.setAttribute("href", PORTFOLIO_CONFIG.githubUrl));
   document.querySelectorAll("[data-config-href='linkedinUrl']").forEach(el => el.setAttribute("href", PORTFOLIO_CONFIG.linkedinUrl));
+  const yearEl = document.getElementById("footerYear");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 }
 
 /* =========================================================================
@@ -1073,9 +1343,32 @@ function initNavigation() {
   });
 
   document.addEventListener("keydown", (e) => {
+    const lightbox = document.getElementById("imageLightbox");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const modalContent = document.getElementById("modalContent");
+
+    const isLightboxOpen = lightbox && !lightbox.classList.contains("hidden");
+    const isModalOpen = modalBackdrop && !modalBackdrop.classList.contains("hidden");
+
     if (e.key === "Escape") {
+      if (isLightboxOpen) {
+        closeLightbox();
+        return;
+      }
+      if (isModalOpen) {
+        closeModal();
+        return;
+      }
       setDrawer(false);
-      closeModal();
+      return;
+    }
+
+    if (e.key === "Tab") {
+      if (isLightboxOpen) {
+        trapFocusInContainer(e, lightbox);
+      } else if (isModalOpen && modalContent) {
+        trapFocusInContainer(e, modalContent);
+      }
     }
   });
 
@@ -1096,6 +1389,13 @@ function initNavigation() {
 
     sections.forEach(sec => observer.observe(sec));
   }
+
+  window.addEventListener("scroll", () => {
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+    if (atBottom) {
+      navLinks.forEach(link => link.classList.toggle("active", link.dataset.section === "contact"));
+    }
+  }, { passive: true });
 
   // Back to top
   const backToTop = document.getElementById("backToTopBtn");
@@ -1266,8 +1566,8 @@ function getFallbackMockup(project) {
             <span>WPM <strong class="text-red-400">68</strong></span>
             <span>ACC <strong class="text-emerald-400">98%</strong></span>
             <span>00:42</span>
-            <span class="px-1.0 py-0.5 rounded bg-red-500/20 text-red-300">SFX ON</span>
-          </div>
+              <span class="px-1.5 py-0.5 rounded bg-red-500/20 text-red-300">SFX ON</span>
+            </div>
         </div>
         <div class="py-4 text-xs leading-relaxed text-zinc-500 select-none">
           <span class="text-zinc-100">Clean code is simple and direct. </span><span class="text-red-400 underline decoration-red-500">It</span><span class="bg-red-500/30 text-white px-0.5">r</span>eads like well-written prose and makes every function purpose clear to the reader.
@@ -1341,17 +1641,61 @@ function getFallbackMockup(project) {
   `;
 }
 
-function getProjectPreviewMarkup(project) {
+function getLiveBadgeMarkup(project) {
+  if (!project.liveDemoUrl) return "";
+  return `
+    <span class="live-badge inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-medium">
+      <span class="relative flex h-2 w-2" aria-hidden="true">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+      </span>
+      Live
+    </span>
+  `;
+}
+
+function getProjectPreviewMarkup(project, expandable = false) {
   const fallback = getFallbackMockup(project);
   if (project.screenshotUrl) {
     const safeSrc = encodeURI(project.screenshotUrl);
+
+    if (expandable) {
+      return `
+        <div class="w-full">
+          <button
+            type="button"
+            data-lightbox-src="${safeSrc}"
+            data-lightbox-alt="${project.name} application screenshot"
+            aria-label="Expand ${project.name} screenshot full screen"
+            class="group/zoom relative block w-full cursor-zoom-in rounded-xl overflow-hidden text-left"
+          >
+            <img
+              src="${safeSrc}"
+              alt="${project.name} application screenshot"
+              loading="lazy"
+              class="w-full object-contain border border-white/10 shadow-xl bg-[#0B0B0F]"
+              onerror="this.parentElement.classList.add('hidden'); this.parentElement.nextElementSibling.classList.remove('hidden');"
+            />
+            <span class="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-black/75 border border-white/15 font-mono text-[10px] text-zinc-200 opacity-85 group-hover/zoom:opacity-100 group-hover/zoom:border-red-500/60 transition-all inline-flex items-center gap-1.5">
+              <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+                <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+              </svg>
+              Expand
+            </span>
+          </button>
+          <div class="hidden">${fallback}</div>
+        </div>
+      `;
+    }
+
     return `
       <div class="w-full">
         <img
           src="${safeSrc}"
           alt="${project.name} application screenshot"
           loading="lazy"
-          class="w-full  object-contain border border-white/10 shadow-xl bg-[#0B0B0F]"
+          class="w-full object-contain border border-white/10 shadow-xl bg-[#0B0B0F]"
           onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
         />
         <div class="hidden">${fallback}</div>
@@ -1361,25 +1705,153 @@ function getProjectPreviewMarkup(project) {
   return fallback;
 }
 
-function renderProjects() {
+
+
+let activeProjectFilter = "All";
+
+function renderProjectFilters() {
+  const container = document.getElementById("projectFilters");
+  if (!container) return;
+
+  // Lead with your primary stack, then append any additional techs automatically
+  const techSet = new Set(["All", "Python", "Flask", "SQLite", "JavaScript"]);
+  PORTFOLIO_CONFIG.projects.forEach(p => p.technologies.forEach(t => techSet.add(t)));
+
+  container.innerHTML = Array.from(techSet).map(tech => {
+    const count = tech === "All"
+      ? PORTFOLIO_CONFIG.projects.length
+      : PORTFOLIO_CONFIG.projects.filter(p =>
+          p.technologies.some(t => t.toLowerCase() === tech.toLowerCase())
+        ).length;
+
+    if (count === 0) return "";
+
+    const isActive = tech.toLowerCase() === activeProjectFilter.toLowerCase();
+    const stateClasses = isActive
+      ? "bg-red-600/20 text-primary border-red-500/60"
+      : "surface-elevated text-secondary hover:text-primary hover:border-red-500/40";
+
+    return `
+      <button
+        type="button"
+        data-filter-tech="${tech}"
+        aria-pressed="${isActive}"
+        class="px-3.5 py-1.5 rounded-full border font-mono text-xs transition-all active:scale-95 ${stateClasses}"
+      >
+        ${tech}<span class="opacity-60 ml-1.5">${count}</span>
+      </button>
+    `;
+  }).join("");
+
+  container.querySelectorAll("[data-filter-tech]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const clicked = btn.dataset.filterTech;
+      const nextFilter =
+        activeProjectFilter.toLowerCase() === clicked.toLowerCase() ? "All" : clicked;
+      applyProjectFilter(nextFilter);
+    });
+  });
+}
+
+function applyProjectFilter(tech) {
+  activeProjectFilter = tech;
+  renderProjectFilters();
+  renderProjects(true);
+  window.dispatchEvent(new Event("resize"));
+}
+
+
+function renderProjects(immediateVisible = false) {
   const grid = document.getElementById("projectsGrid");
   if (!grid) return;
 
-  grid.innerHTML = PORTFOLIO_CONFIG.projects.map((project, idx) => {
+  function openProjectModal(project) {
+    const caseStudyHtml = project.caseStudy ? `
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="surface-elevated rounded-2xl p-4 space-y-1.5">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-accent">01 / Problem &amp; Goal</span>
+          <p class="text-xs text-secondary leading-relaxed">${project.caseStudy.problem}</p>
+        </div>
+        <div class="surface-elevated rounded-2xl p-4 space-y-1.5">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-accent">02 / Architecture</span>
+          <p class="text-xs text-secondary leading-relaxed">${project.caseStudy.architecture}</p>
+        </div>
+        <div class="surface-elevated rounded-2xl p-4 space-y-1.5">
+          <span class="font-mono text-[10px] uppercase tracking-wider text-accent">03 / Outcome</span>
+          <p class="text-xs text-secondary leading-relaxed">${project.caseStudy.outcome}</p>
+        </div>
+      </div>
+    ` : "";
+
+    openModal(`
+      <div class="space-y-5">
+        <div>
+          <!-- UPDATED 1: Live badge inside modal header -->
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="font-mono text-xs uppercase tracking-widest text-accent">${project.category}</span>
+            ${getLiveBadgeMarkup(project)}
+          </div>
+          <h3 id="modalTitle" class="font-display font-bold text-2xl sm:text-3xl text-primary mt-1">${project.name}</h3>
+        </div>
+        <div class="crimson-frame rounded-2xl p-5 border border-red-500/20">
+          <!-- UPDATED 2: Pass true so the modal screenshot can expand full-screen -->
+          <div class="relative z-10">${getProjectPreviewMarkup(project, true)}</div>
+        </div>
+        <p class="text-sm sm:text-base text-secondary leading-relaxed">${project.description}</p>
+        ${caseStudyHtml}
+        <div>
+          <h4 class="font-display font-semibold text-sm uppercase tracking-wider text-primary mb-3">Key Features</h4>
+          <ul class="space-y-2 text-sm text-secondary">
+            ${project.features.map(f => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 shrink-0"></span><span>${f}</span></li>`).join("")}
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-display font-semibold text-sm uppercase tracking-wider text-primary mb-2.5">Technologies</h4>
+          <div class="flex flex-wrap gap-2">
+            ${project.technologies.map(t => `<span class="px-3 py-1 rounded-lg surface-elevated font-mono text-xs text-primary">${t}</span>`).join("")}
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-3 pt-2 border-t border-hairline">
+          ${project.liveDemoUrl
+            ? `<a href="${project.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary-pill px-5 py-2.5 rounded-full text-xs font-semibold">Open Live Demo</a>`
+            : ""
+          }
+          ${project.githubUrl
+            ? `<a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-glass-pill px-5 py-2.5 rounded-full text-xs font-semibold">Open GitHub Repository</a>`
+            : `<span class="text-xs font-mono text-muted py-2">Tip: Add your GitHub repo URL in PORTFOLIO_CONFIG.</span>`
+          }
+        </div>
+      </div>
+    `);
+  }
+
+  const filteredProjects = activeProjectFilter === "All"
+    ? PORTFOLIO_CONFIG.projects
+    : PORTFOLIO_CONFIG.projects.filter(p =>
+        p.technologies.some(t => t.toLowerCase() === activeProjectFilter.toLowerCase())
+      );
+
+  const visibleClass = immediateVisible ? "is-visible" : "";
+
+  grid.innerHTML = filteredProjects.map((project, idx) => {
     const staggerClass = idx % 2 === 1 ? "lg:mt-10" : "";
-    const techBadges = project.technologies.map(t =>
-      `<span class="px-2.5 py-1 rounded-lg surface-elevated font-mono text-xs text-secondary">${t}</span>`
-    ).join("");
+    const techBadges = project.technologies.map(t => {
+      const highlight = activeProjectFilter !== "All" && t.toLowerCase() === activeProjectFilter.toLowerCase()
+        ? "border-red-500/60 text-primary bg-red-500/15"
+        : "text-secondary";
+      return `<span class="px-2.5 py-1 rounded-lg surface-elevated font-mono text-xs ${highlight}">${t}</span>`;
+    }).join("");
 
     const githubAction = project.githubUrl
       ? `<a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-glass-pill px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">GitHub</a>`
       : `<button type="button" data-unconfigured="GitHub repository URL for ${project.name}" class="btn-glass-pill px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 opacity-80">GitHub</button>`;
 
     const liveAction = project.liveDemoUrl
-  ? `<a href="${project.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn-glass-pill px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">Live Demo</a>`
-  : "";
+      ? `<a href="${project.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn-glass-pill px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5">Live Demo</a>`
+      : "";
+
     return `
-      <article class="project-card spotlight-card surface-card rounded-3xl p-4 sm:p-5 reveal ${staggerClass}">
+      <article data-project-card="${project.id}" tabindex="0" aria-label="Open ${project.name} project details" class="project-card group cursor-pointer spotlight-card surface-card rounded-3xl p-4 sm:p-5 reveal ${visibleClass} hover:border-red-500/40 hover:-translate-y-1 ${staggerClass}">
         <div class="crimson-frame rounded-2xl p-5 sm:p-6 mb-5 border border-red-500/20">
           <div class="project-preview-inner relative z-10">
             ${getProjectPreviewMarkup(project)}
@@ -1389,11 +1861,15 @@ function renderProjects() {
         <div class="px-1 space-y-4">
           <div class="flex items-start justify-between gap-4">
             <div>
-              <span class="font-mono text-[11px] uppercase tracking-wider text-accent">${project.category}</span>
-              <h3 class="font-display font-bold text-2xl text-primary mt-0.5">${project.name}</h3>
+              <!-- UPDATED 3: Live badge on the project card -->
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-accent">${project.category}</span>
+                ${getLiveBadgeMarkup(project)}
+              </div>
+              <h3 class="font-display font-bold text-2xl text-primary mt-0.5 group-hover:text-accent transition-colors">${project.name}</h3>
             </div>
-            <button type="button" data-view-project="${project.id}" aria-label="View ${project.name} details" class="w-10 h-10 rounded-full surface-elevated flex items-center justify-center text-primary hover:border-red-500/60 hover:text-accent transition-colors shrink-0">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <button type="button" data-view-project="${project.id}" aria-label="View ${project.name} details" class="w-10 h-10 rounded-full surface-elevated flex items-center justify-center text-primary group-hover:border-red-500/60 group-hover:text-accent transition-colors shrink-0">
+              <svg class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M7 17 17 7M7 7h10v10"/>
               </svg>
             </button>
@@ -1415,45 +1891,24 @@ function renderProjects() {
     `;
   }).join("");
 
-  // Bind View Project modal triggers
-  grid.querySelectorAll("[data-view-project]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const project = PORTFOLIO_CONFIG.projects.find(p => p.id === btn.dataset.viewProject);
-      if (!project) return;
-      openModal(`
-        <div class="space-y-5">
-          <div>
-            <span class="font-mono text-xs uppercase tracking-widest text-accent">${project.category}</span>
-            <h3 id="modalTitle" class="font-display font-bold text-2xl sm:text-3xl text-primary mt-1">${project.name}</h3>
-          </div>
-          <div class="crimson-frame rounded-2xl p-5 border border-red-500/20">
-            <div class="relative z-10">${getProjectPreviewMarkup(project)}</div>
-          </div>
-          <p class="text-sm sm:text-base text-secondary leading-relaxed">${project.description}</p>
-          <div>
-            <h4 class="font-display font-semibold text-sm uppercase tracking-wider text-primary mb-3">Key Features</h4>
-            <ul class="space-y-2 text-sm text-secondary">
-              ${project.features.map(f => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-red-500 mt-2 shrink-0"></span><span>${f}</span></li>`).join("")}
-            </ul>
-          </div>
-          <div>
-            <h4 class="font-display font-semibold text-sm uppercase tracking-wider text-primary mb-2.5">Technologies</h4>
-            <div class="flex flex-wrap gap-2">
-              ${project.technologies.map(t => `<span class="px-3 py-1 rounded-lg surface-elevated font-mono text-xs text-primary">${t}</span>`).join("")}
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-3 pt-2 border-t border-hairline">
-            ${project.liveDemoUrl
-              ? `<a href="${project.liveDemoUrl}" target="_blank" rel="noopener noreferrer" class="btn-primary-pill px-5 py-2.5 rounded-full text-xs font-semibold">Open Live Demo</a>`
-              : ""
-            }
-            ${project.githubUrl
-              ? `<a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn-glass-pill px-5 py-2.5 rounded-full text-xs font-semibold">Open GitHub Repository</a>`
-              : `<span class="text-xs font-mono text-muted py-2">Tip: Add your GitHub repo URL in PORTFOLIO_CONFIG.</span>`
-            }
-          </div>
-        </div>
-      `);
+  // Make entire card clickable without interfering with external links or text selection
+  // Make entire card clickable and keyboard-accessible
+  grid.querySelectorAll("[data-project-card]").forEach(card => {
+    card.addEventListener("click", (e) => {
+      if (e.target.closest("a, [data-unconfigured]")) return;
+      if (window.getSelection().toString().trim()) return;
+
+      const project = PORTFOLIO_CONFIG.projects.find(p => p.id === card.dataset.projectCard);
+      if (project) openProjectModal(project);
+    });
+
+    card.addEventListener("keydown", (e) => {
+      if (e.target !== card) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        const project = PORTFOLIO_CONFIG.projects.find(p => p.id === card.dataset.projectCard);
+        if (project) openProjectModal(project);
+      }
     });
   });
 
@@ -1465,6 +1920,41 @@ function renderProjects() {
   });
 }
 
+
+function initTechBoxes() {
+  const skillPills = Array.from(document.querySelectorAll("#skills .surface-elevated"));
+
+  document.querySelectorAll("[data-skill-target]").forEach(box => {
+    box.addEventListener("click", (e) => {
+      const target = box.dataset.skillTarget;
+      const hasMatchingProject = PORTFOLIO_CONFIG.projects.some(p =>
+        p.technologies.some(t => t.toLowerCase() === target.toLowerCase())
+      );
+
+      if (hasMatchingProject) {
+        e.preventDefault();
+        applyProjectFilter(target);
+        const projectsSection = document.getElementById("projects");
+        if (projectsSection) {
+          projectsSection.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+        }
+        showToast(`Filtered projects by ${target}`);
+        return;
+      }
+
+      const match = skillPills.find(el => el.textContent.trim().toLowerCase() === target.toLowerCase());
+      if (!match) return;
+
+      match.classList.add("!border-red-500", "ring-2", "ring-red-500/40", "bg-red-500/15");
+      setTimeout(() => {
+        match.classList.remove("!border-red-500", "ring-2", "ring-red-500/40", "bg-red-500/15");
+      }, 1600);
+    });
+  });
+}
+
+ 
+
 /* =========================================================================
    RESUME ACTIONS (DOWNLOAD & PREVIEW MODAL)
    ========================================================================= */
@@ -1473,7 +1963,7 @@ function initResumeActions() {
     btn.addEventListener("click", () => {
       if (PORTFOLIO_CONFIG.resumeConfigured) {
         const a = document.createElement("a");
-        a.href = PORTFOLIO_CONFIG.resumeUrl;
+        a.href = encodeURI(PORTFOLIO_CONFIG.resumeUrl);
         a.download = "Akshitha V -Resume.pdf";
         document.body.appendChild(a);
         a.click();
@@ -1488,10 +1978,21 @@ function initResumeActions() {
   document.querySelectorAll("[data-action='view-resume']").forEach(btn => {
     btn.addEventListener("click", () => {
       if (PORTFOLIO_CONFIG.resumeConfigured) {
+        const safeResumeUrl = encodeURI(PORTFOLIO_CONFIG.resumeUrl);
         openModal(`
           <div class="space-y-4">
-            <h3 id="modalTitle" class="font-display font-bold text-xl text-primary">Resume Preview</h3>
-            <iframe src="${PORTFOLIO_CONFIG.resumeUrl}" title="Akshitha Velayudhan Resume PDF" class="w-full h-[65vh] rounded-xl border border-hairline bg-white"></iframe>
+            <div class="flex flex-wrap items-center justify-between gap-3 pr-10">
+              <h3 id="modalTitle" class="font-display font-bold text-xl text-primary">Resume Preview</h3>
+              <div class="flex items-center gap-2">
+                <a href="${safeResumeUrl}" target="_blank" rel="noopener noreferrer" class="btn-glass-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                  Open in New Tab
+                </a>
+                <a href="${safeResumeUrl}" download="Akshitha V -Resume.pdf" class="btn-primary-pill px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                  Download PDF
+                </a>
+              </div>
+            </div>
+            <iframe src="${safeResumeUrl}" title="Akshitha Velayudhan Resume PDF" class="w-full h-[65vh] rounded-xl border border-hairline bg-white"></iframe>
           </div>
         `);
       } else {
@@ -1500,6 +2001,7 @@ function initResumeActions() {
     });
   });
 }
+
 
 function openResumeConfigModal() {
   openModal(`
@@ -1533,6 +2035,24 @@ function initContact() {
    MODAL CLOSE LISTENERS & INITIALIZATION
    ========================================================================= */
 function initPortfolio() {
+  const modalBody = document.getElementById("modalBody");
+  if (modalBody) {
+    modalBody.addEventListener("click", (e) => {
+      const trigger = e.target.closest("[data-lightbox-src]");
+      if (trigger) {
+        openLightbox(trigger.dataset.lightboxSrc, trigger.dataset.lightboxAlt);
+      }
+    });
+  }
+
+  const lightboxCloseBtn = document.getElementById("lightboxCloseBtn");
+  const imageLightbox = document.getElementById("imageLightbox");
+  if (lightboxCloseBtn) lightboxCloseBtn.addEventListener("click", closeLightbox);
+  if (imageLightbox) {
+    imageLightbox.addEventListener("click", (e) => {
+      if (e.target === imageLightbox || e.target.tagName === "FIGURE") closeLightbox();
+    });
+  }
   const closeBtn = document.getElementById("modalCloseBtn");
   const backdrop = document.getElementById("modalBackdrop");
   if (closeBtn) closeBtn.addEventListener("click", closeModal);
@@ -1546,11 +2066,14 @@ function initPortfolio() {
   initTheme();
   initNavigation();
   initTypingEffect();
+  renderProjectFilters();
   renderProjects();
+  initTechBoxes();
   initResumeActions();
   initContact();
   initHeroCanvas();
   initInteractions();
+  initScrollProgress();
 }
 
 if (document.readyState === "loading") {
